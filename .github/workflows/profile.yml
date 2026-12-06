@@ -1,0 +1,52 @@
+name: Update profile
+
+on:
+  schedule:
+    - cron: '17 * * * *'   # hourly, so the grid and tiles keep up with your commits
+  push:
+    paths:
+      - 'scripts/**'
+      - 'assets/**'
+      - '.github/workflows/profile.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One run at a time, so two runs never race to commit the same SVGs.
+concurrency:
+  group: profile-svgs
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Optional: a personal access token saved as the ACCESS_TOKEN secret also counts private work.
+      ACCESS_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Render panels
+        run: |
+          for s in card bughunt month activity; do python scripts/$s.py; done
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git add -- *_dark.svg *_light.svg
+            git diff --cached --quiet && { echo "No changes."; exit 0; }
+            git commit -m "chore: refresh profile panels"
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            # The branch moved while we rendered: start from the new tip and render again.
+            git fetch origin "${GITHUB_REF_NAME}"
+            git reset --hard "origin/${GITHUB_REF_NAME}"
+            for s in card bughunt month activity; do python scripts/$s.py; done
+          done
+          exit 1

@@ -1,72 +1,25 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="card_dark.svg">
+  <img alt="Navin Llanes: ASCII portrait with profile info and live GitHub stats" src="card_light.svg" width="100%">
+</picture>
 
-<img src="banner.svg?v=202612060638" alt="Navin Llanes: Brand New Commit" width="100%"/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="bughunt_dark.svg">
+  <img alt="Bug hunt: a pixel spider crawls this year's contribution grid and webs up every day with contributions" src="bughunt_light.svg" width="100%">
+</picture>
 
-<a href="https://github.com/navinskyy">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3500&pause=1000&color=FCD11A&center=true&vCenter=true&width=640&lines=%F0%9F%95%B7%EF%B8%8F+Spider-sense+tingling...+a+bug+nearby;%F0%9F%95%B8%EF%B8%8F+Thwip!+Bug+webbed+and+patched;%F0%9F%8F%99%EF%B8%8F+Swinging+through+the+codebase;%E2%9A%A1+With+great+power+comes+great+commits" alt="Typing SVG" />
-</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="month_dark.svg">
+  <img alt="Daily contributions for the current month" src="month_light.svg" width="100%">
+</picture>
 
-<br/>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="activity_dark.svg">
+  <img alt="Activity: commits per repository, new repositories and pull requests for the last few months" src="activity_light.svg" width="100%">
+</picture>
 
-<img src="https://img.shields.io/badge/SPIDER--SENSE-TINGLING-d7090d?style=for-the-badge&labelColor=132a7a" alt="spider-sense"/>
-<img src="https://img.shields.io/badge/WEB_FLUID-FULL-1f4bbf?style=for-the-badge&labelColor=132a7a" alt="web fluid"/>
-<img src="https://img.shields.io/badge/FUEL-COFFEE-fcd11a?style=for-the-badge&labelColor=132a7a" alt="fuel"/>
-<img src="https://komarev.com/ghpvc/?username=navinskyy&label=CITIZENS%20SAVED&color=d7090d&style=for-the-badge" alt="profile views"/>
-
-</div>
-
-<br/>
-
-## 🕷️ &nbsp;SECRET IDENTITY & DAILY BUGLE STATS
-
-*Auto-refreshed every night at 12:00 AM (Manila) by GitHub Actions.*
-
-<div align="center">
-  <img src="spider-card.svg?v=202612060638" alt="Spider-Man themed profile card with live GitHub stats and contribution web" width="100%"/>
-</div>
-
-<br/>
-
-## 🔥 &nbsp;WEB-SLINGING STATS
-
-<div align="center">
-  <img src="spider-stats.svg?v=202612060638" alt="Contributions, streaks, all-time total and top languages" width="100%"/>
-</div>
-
-<br/>
-
-## 🕸️ &nbsp;THWIP LOG
-
-*Every contribution is a villain. Spidey webs up every last one. Rebuilt daily at midnight.*
-
-<div align="center">
-  <img src="thwip.gif?v=202612060638" alt="A web-slinger shooting webs at my GitHub contribution graph" width="100%"/>
-</div>
-
-<br/>
-
-## 📡 &nbsp;SIGNAL THE SPIDER
-
-<div align="center">
-
-<a href="https://www.linkedin.com/in/navin-llanes">
-  <img src="https://img.shields.io/badge/LinkedIn-1f4bbf?style=for-the-badge&logo=linkedin&logoColor=ffffff" alt="LinkedIn"/>
-</a>
-<a href="mailto:navinbyronllanes@gmail.com">
-  <img src="https://img.shields.io/badge/Email-d7090d?style=for-the-badge&logo=gmail&logoColor=ffffff" alt="Email"/>
-</a>
-<a href="https://navinbyron-llanes.netlify.app">
-  <img src="https://img.shields.io/badge/Portfolio-fcd11a?style=for-the-badge&logo=googlechrome&logoColor=132a7a" alt="Portfolio"/>
-</a>
-
-</div>
-
-<br/>
-
-<div align="center">
-
-<sub>🕷️ *"With great power comes great responsibility... to write tests."* 🕷️</sub>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&height=120&color=0:d7090d,50:1f4bbf,100:132a7a&section=footer" alt="footer" width="100%"/>
-
-</div>
+<p align="center">
+  <a href="https://www.linkedin.com/in/navin-llanes">LinkedIn</a> ·
+  <a href="mailto:navinbyronllanes@gmail.com">Email</a> ·
+  <a href="https://navinbyron-llanes.netlify.app">Portfolio</a>
+</p>
