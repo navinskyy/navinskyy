@@ -3,10 +3,7 @@
   <img alt="Navin Llanes: ASCII portrait with profile info and live GitHub stats" src="card_light.svg?v=202612061651" width="100%">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bombrun_dark.svg?v=202612061651">
-  <img alt="Bomb run: a pixel demolition worker bombs the bricks hiding each day with contributions in this year's grid" src="bombrun_light.svg?v=202612061651" width="100%">
-</picture>
+<img alt="Bomber contribution graph: a little robot blows up the crates on my contribution days while slimes wander the board" src="bomber.svg?v=0" width="100%">
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="month_dark.svg?v=202612061651">
