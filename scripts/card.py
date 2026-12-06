@@ -25,7 +25,7 @@ PROFILE = [
     "Contact",
     ("Email", "navinbyronllanes@gmail.com"),
     ("LinkedIn", "in/navin-llanes"),
-    ("Portfolio", "navinbyron-llanes.netlify.app"),
+    ("Portfolio", "navinskyy.vercel.app"),
     "GitHub Stats",
     "{stats1}",
     "{stats2}",

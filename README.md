@@ -21,5 +21,5 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/navin-llanes">LinkedIn</a> ·
   <a href="mailto:navinbyronllanes@gmail.com">Email</a> ·
-  <a href="https://navinbyron-llanes.netlify.app">Portfolio</a>
+  <a href="https://navinskyy.vercel.app">Portfolio</a>
 </p>
