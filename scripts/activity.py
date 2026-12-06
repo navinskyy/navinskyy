@@ -26,6 +26,7 @@ MONTH_QUERY = """
     nodes {{ occurredAt repository {{ name isPrivate isFork primaryLanguage {{ name }} }} }}
   }}
   pullRequestContributions(first: 1) {{ totalCount }}
+  restrictedContributionsCount
 }}
 """
 
@@ -60,7 +61,8 @@ def fetch() -> list[dict]:
                    for n in m["repositoryContributions"]["nodes"] if not n["repository"]["isPrivate"]]
         hidden = sum(1 for n in m["repositoryContributions"]["nodes"] if n["repository"]["isPrivate"])
         months.append(dict(start=s, repos=sorted(repos, key=lambda r: -r[1]), created=created,
-                           hidden_created=hidden, prs=m["pullRequestContributions"]["totalCount"]))
+                           hidden_created=hidden, prs=m["pullRequestContributions"]["totalCount"],
+                           private=m["restrictedContributionsCount"]))
     return months
 
 
@@ -74,7 +76,8 @@ def sample(starts: list[date]) -> list[dict]:
         repos = sorted(((n, rng.randint(1, 40)) for n in picks), key=lambda r: -r[1])
         created = [(n, rng.choice(["Python", "TypeScript", "HTML", "Shell", ""]), s + timedelta(days=rng.randint(0, 27)))
                    for n in rng.sample(names, rng.randint(0, 3))]
-        out.append(dict(start=s, repos=repos, created=created, hidden_created=rng.randint(0, 1), prs=rng.randint(0, 2)))
+        out.append(dict(start=s, repos=repos, created=created, hidden_created=rng.randint(0, 1), prs=rng.randint(0, 2),
+                        private=rng.choice([0, 0, 12])))
     return out
 
 
@@ -135,7 +138,11 @@ def render(months: list[dict], t: dict) -> str:
         if m["prs"]:
             body.append(spans(text_x, y, [("Opened ", t["dim"]), (plural(m["prs"], "pull request"), t["key"])], 12))
             y += ROW + 6
-        if not (commits or made or m["prs"]):
+        if m["private"]:
+            body.append(spans(text_x, y, [("Made ", t["dim"]), (plural(m["private"], "contribution"), t["key"]),
+                                          (" in private repositories", t["dim"])], 12))
+            y += ROW + 6
+        if not (commits or made or m["prs"] or m["private"]):
             body.append(mono(text_x, y, "Quiet month.", 12, t["dim"]))
             y += ROW + 6
         y += 10
