@@ -33,7 +33,7 @@ jobs:
 
       - name: Render panels
         run: |
-          for s in card bughunt month activity; do python scripts/$s.py; done
+          for s in card bombrun month activity; do python scripts/$s.py; done
 
       - name: Commit if anything changed
         run: |
@@ -47,6 +47,6 @@ jobs:
             # The branch moved while we rendered: start from the new tip and render again.
             git fetch origin "${GITHUB_REF_NAME}"
             git reset --hard "origin/${GITHUB_REF_NAME}"
-            for s in card bughunt month activity; do python scripts/$s.py; done
+            for s in card bombrun month activity; do python scripts/$s.py; done
           done
           exit 1

@@ -4,8 +4,8 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bughunt_dark.svg">
-  <img alt="Bug hunt: a pixel spider crawls this year's contribution grid and webs up every day with contributions" src="bughunt_light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="bombrun_dark.svg">
+  <img alt="Bomb run: a pixel demolition worker bombs the bricks hiding each day with contributions in this year's grid" src="bombrun_light.svg" width="100%">
 </picture>
 
 <picture>
