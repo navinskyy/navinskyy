@@ -42,6 +42,9 @@ jobs:
           for attempt in 1 2 3; do
             git add -- *_dark.svg *_light.svg
             git diff --cached --quiet && { echo "No changes."; exit 0; }
+            # A new ?v= stamp on every image link makes GitHub and browsers fetch the fresh SVGs.
+            sed -i -E "s/([a-z]+_(dark|light)\.svg)(\?v=[0-9]+)?\"/\1?v=$(TZ=Asia/Manila date +%Y%m%d%H%M)\"/g" README.md
+            git add README.md
             git commit -m "chore: refresh profile panels"
             git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             # The branch moved while we rendered: start from the new tip and render again.
