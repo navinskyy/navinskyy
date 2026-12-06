@@ -17,9 +17,3 @@
   <source media="(prefers-color-scheme: dark)" srcset="activity_dark.svg?v=202612061716">
   <img alt="Activity: commits per repository, new repositories and pull requests for the last few months" src="activity_light.svg?v=202612061716" width="100%">
 </picture>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/navin-llanes">LinkedIn</a> ·
-  <a href="mailto:navinbyronllanes@gmail.com">Email</a> ·
-  <a href="https://navinskyy.vercel.app">Portfolio</a>
-</p>
