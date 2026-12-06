@@ -64,7 +64,9 @@ def render(days, t) -> str:
         route += col if i % 2 == 0 else col[::-1]
 
     centre = lambda d: (pos[d][0] + CELL / 2, pos[d][1] + CELL / 2)
-    start = (gx - 18, gy + 3 * PITCH + CELL / 2)
+    # start just left of the first bug, so an empty stretch of the year doesn't get a long thread
+    first = centre(route[0]) if route else (gx, gy + 3 * PITCH + CELL / 2)
+    start = (first[0] - 1.5 * PITCH, first[1])
     points = [start] + [centre(d) for d in route]
     dist = [0.0]
     for (x0, y0), (x1, y1) in zip(points, points[1:]):
