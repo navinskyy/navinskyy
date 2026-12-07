@@ -1,19 +1,19 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="card_dark.svg?v=202612070812">
-  <img alt="Navin Llanes: ASCII portrait with profile info and live GitHub stats" src="card_light.svg?v=202612070812" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="card_dark.svg?v=202612071603">
+  <img alt="Navin Llanes: ASCII portrait with profile info and live GitHub stats" src="card_light.svg?v=202612071603" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="bomber_dark.svg?v=202612070812">
-  <img alt="Bomber: a pixel robot bombs the crates on every day with contributions while slimes hunt it; every death raises its IQ" src="bomber_light.svg?v=202612070812" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="bomber_dark.svg?v=202612071603">
+  <img alt="Bomber: a pixel robot bombs the crates on every day with contributions while slimes hunt it; every death raises its IQ" src="bomber_light.svg?v=202612071603" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="month_dark.svg?v=202612070812">
-  <img alt="Daily contributions for the current month" src="month_light.svg?v=202612070812" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="month_dark.svg?v=202612071603">
+  <img alt="Daily contributions for the current month" src="month_light.svg?v=202612071603" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="activity_dark.svg?v=202612070812">
-  <img alt="Activity: commits per repository, new repositories and pull requests for the last few months" src="activity_light.svg?v=202612070812" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="activity_dark.svg?v=202612071603">
+  <img alt="Activity: commits per repository, new repositories and pull requests for the last few months" src="activity_light.svg?v=202612071603" width="100%">
 </picture>
