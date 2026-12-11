@@ -43,7 +43,9 @@ jobs:
             git add -- *_dark.svg *_light.svg
             git diff --cached --quiet && { echo "No changes."; exit 0; }
             # A new ?v= stamp on every image link makes GitHub and browsers fetch the fresh SVGs.
-            sed -i -E "s/([a-z_]+\.svg)(\?v=[0-9]+)?\"/\1?v=$(TZ=Asia/Manila date +%Y%m%d%H%M)\"/g" README.md
+            # The #gh-dark-mode-only / #gh-light-mode-only ending is kept: GitHub uses it to show
+            # each panel only in the matching GitHub theme.
+            sed -i -E "s/([a-z_]+\.svg)(\?v=[0-9]+)?(#gh-[a-z]+-mode-only)?\"/\1?v=$(TZ=Asia/Manila date +%Y%m%d%H%M)\3\"/g" README.md
             git add README.md
             git commit -m "chore: refresh profile panels"
             git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
