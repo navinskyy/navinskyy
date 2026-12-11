@@ -1,7 +1,7 @@
 """Shared look and data for the profile panels.
 
 Every panel is drawn twice, once per theme, so the README can pick the one that
-matches the reader's GitHub theme with <picture>. All text is monospace and every
+matches the reader's GitHub theme with #gh-dark-mode-only / #gh-light-mode-only. All text is monospace and every
 line gets a fixed textLength, so the layout holds in Consolas, Menlo or DejaVu.
 """
 
