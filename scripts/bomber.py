@@ -43,36 +43,150 @@ FEAR = {1: 1, 2: 2, 3: 3, 4: 3, 5: 4}
 DIRS = [(1, 0), (0, 1), (-1, 0), (0, -1)]
 
 # ------------------------------------------------------------------ sprites (8x8)
-HERO = [  # a little knight: red plume, slit visor
-    ["....PPP.",
-     "..OOOOP.",
-     ".OOOOOOP",
-     ".OEDDEO.",
-     ".OOOOOO.",
-     "OOOOOOOO",
-     "..OOOO..",
-     ".FF..FF."],
-    ["....PPP.",
-     "..OOOOPP",
-     ".OOOOOO.",
-     ".OEDDEO.",
-     ".OOOOOO.",
-     "OOOOOOOO",
-     "..OOOO..",
-     "..FFFF.."],
+# The knight is drawn at 16x16 (twice the detail of the other sprites) and shown a little
+# larger than a cell. It faces where it walks, with two walking frames per direction.
+KNIGHT_FRONT = [
+    ["......PPPP......",
+     ".....PPQQPP.....",
+     ".....OOQQOO.....",
+     "....OOOOOOOO....",
+     "...OOOOOOOOOO...",
+     "...OGGGGGGGGO...",
+     "...ODDDDDDDDO...",
+     "...ODEDDDDEDO..B",
+     "...OSSSSSSSSO..B",
+     "....OSSSSSSO...B",
+     "..SSOOOGGOOOSS.B",
+     ".SOOOOOGGOOOOOSH",
+     ".S.OOOOGGOOOO.HH",
+     "...OOGGGGGGOO...",
+     "...FFF....FFF...",
+     "..FFFF....FFFF.."],
+    ["......PPPP......",
+     ".....PPQQPP.....",
+     ".....OOQQOO.....",
+     "....OOOOOOOO....",
+     "...OOOOOOOOOO...",
+     "...OGGGGGGGGO...",
+     "...ODDDDDDDDO...",
+     "...ODEDDDDEDO..B",
+     "...OSSSSSSSSO..B",
+     "....OSSSSSSO...B",
+     "..SSOOOGGOOOSS.B",
+     ".SOOOOOGGOOOOOSH",
+     ".S.OOOOGGOOOO.HH",
+     "...OOGGGGGGOO...",
+     "....FFF..FFF....",
+     "....FFF..FFF...."],
 ]
-HERO_DEAD = ["........",
-             "..OOOO..",
-             ".OOOOOO.",
-             ".OXDDXO.",
-             ".OOOOOO.",
-             "OOOOOOOO",
-             "..OOOO.P",
-             "F.F..F.F"]
+KNIGHT_BACK = [
+    ["......PPPP......",
+     ".....PPQQPP.....",
+     ".....OOQQOO.....",
+     "....OOOQQOOO....",
+     "...OOOOQQOOOO...",
+     "...OGGGGGGGGO...",
+     "...OOOOOOOOOO...",
+     "B..OSSSSSSSSO...",
+     "B..OSSSSSSSSO...",
+     "B...OSSSSSSO....",
+     "B.SSRRRRRRRRSS..",
+     "HSORRRRRRRRRROS.",
+     "HH.RRRRRRRRRR.S.",
+     "...RRRRRRRRRR...",
+     "...FFF....FFF...",
+     "..FFFF....FFFF.."],
+    ["......PPPP......",
+     ".....PPQQPP.....",
+     ".....OOQQOO.....",
+     "....OOOQQOOO....",
+     "...OOOOQQOOOO...",
+     "...OGGGGGGGGO...",
+     "...OOOOOOOOOO...",
+     "B..OSSSSSSSSO...",
+     "B..OSSSSSSSSO...",
+     "B...OSSSSSSO....",
+     "B.SSRRRRRRRRSS..",
+     "HSORRRRRRRRRROS.",
+     "HH.RRRRRRRRRR.S.",
+     "...RRRRRRRRRR...",
+     "....FFF..FFF....",
+     "....FFF..FFF...."],
+]
+KNIGHT_RIGHT = [
+    ["...PPPP.........",
+     "..PPQQPP........",
+     "...OOOQQO.......",
+     "..OOOOOOOO......",
+     ".OOOOOOOOOO.....",
+     ".OOOOGGGGGG.....",
+     ".OOOODDDDDD.....",
+     ".OOOODDDEDD.....",
+     ".OOOOSSSSSS.....",
+     "..OOSSSSSS......",
+     "..RROOOOOO......",
+     ".RRROOOOOOHBBBBB",
+     ".RRROOGGOOH.....",
+     "..RROOOOOO......",
+     "...FFF..FFF.....",
+     "..FFF....FFF...."],
+    ["...PPPP.........",
+     "..PPQQPP........",
+     "...OOOQQO.......",
+     "..OOOOOOOO......",
+     ".OOOOOOOOOO.....",
+     ".OOOOGGGGGG.....",
+     ".OOOODDDDDD.....",
+     ".OOOODDDEDD.....",
+     ".OOOOSSSSSS.....",
+     "..OOSSSSSS......",
+     "..RROOOOOO......",
+     ".RRROOOOOOHBBBBB",
+     ".RRROOGGOOH.....",
+     "..RROOOOOO......",
+     "....FFFFF.......",
+     "....FFFFF......."],
+]
+KNIGHT_LEFT = [[row[::-1] for row in f] for f in KNIGHT_RIGHT]
+KNIGHT_WIN = ["......PPPP....B.",
+              ".....PPQQPP...B.",
+              ".....OOQQOO...B.",
+              "....OOOOOOOO..B.",
+              "...OOOOOOOOOO.B.",
+              "...OGGGGGGGGOHHH",
+              "...ODDDDDDDDO.S.",
+              "...ODEDDDDEDO.S.",
+              ".S.OSSSSSSSSOS..",
+              ".S..OSSSSSSOS...",
+              "..SSOOOGGOOOO...",
+              "...OOOOGGOOOO...",
+              "...OOOOGGOOOO...",
+              "...OOGGGGGGOO...",
+              "...FFF....FFF...",
+              "..FFFF....FFFF.."]
+KNIGHT_DEAD = ["................",
+               "................",
+               "............PP..",
+               ".....OOOOOOPQQ..",
+               "....OOOOOOOOQ...",
+               "...OOOOOOOOOO...",
+               "...OGGGGGGGGO...",
+               "...OXDXDDXDXO...",
+               "...ODXDDDDXDO...",
+               "...OXSXSSXSXO...",
+               "..SSOSSSSSSOSS..",
+               ".SOOOOOGGOOOOOS.",
+               ".S.OOOOGGOOOO.S.",
+               "...OOGGGGGGOO...",
+               "..FFF......FFF..",
+               ".FFF........FFF."]
+KNIGHT_SIZE = 20     # px on screen (a cell is 16), so the knight stands a little taller than a crate
 # The knight's armour is white on the dark theme and black on the light theme.
 HERO_COLOURS = {
-    "dark": dict(P="#ff7b72", O="#f0f6fc", D="#0d1117", E="#79c0ff", F="#8b949e", X="#ff7b72"),
-    "light": dict(P="#cf222e", O="#1f2328", D="#d0d7de", E="#0969da", F="#57606a", X="#cf222e"),
+    "dark": dict(P="#ff7b72", Q="#da3633", R="#b62324", O="#f0f6fc", S="#b1bac4", G="#e3b341",
+                 D="#0d1117", E="#79c0ff", F="#6e7681", B="#c9d1d9", H="#e3b341", X="#ff7b72"),
+    "light": dict(P="#cf222e", Q="#a40e26", R="#cf222e", O="#1f2328", S="#424a53", G="#9a6700",
+                  D="#d0d7de", E="#0969da", F="#57606a", B="#8c959f", H="#9a6700", X="#cf222e"),
 }
 JELLY = [  # floating jellyfish: two frames so the tentacles wiggle
     ["..CCCC..",
@@ -155,6 +269,21 @@ def sprite(rows: list[str], colours: dict[str, str]) -> str:
                 run += 1
             if ch in colours:
                 out.append(f'<rect x="{x * 2}" y="{y * 2}" width="{run * 2}" height="2" fill="{colours[ch]}"/>')
+            x += run
+    return "".join(out)
+
+
+def pixel_art(rows: list[str], colours: dict[str, str]) -> str:
+    """16x16 pixel art at 1px per pixel, as merged horizontal runs."""
+    out = []
+    for y, row in enumerate(rows):
+        x = 0
+        while x < len(row):
+            ch, run = row[x], 1
+            while x + run < len(row) and row[x + run] == ch:
+                run += 1
+            if ch in colours:
+                out.append(f'<rect x="{x}" y="{y}" width="{run}" height="1" fill="{colours[ch]}"/>')
             x += run
     return "".join(out)
 
@@ -536,9 +665,14 @@ def render(days, g: Game, t: dict, theme: str) -> str:
     crate_cols = [None] + [dict(L=t["levels"][l], D=shade(t["levels"][l], 0.62 if dark else 0.78)) for l in (1, 2, 3, 4)]
     fire_cols = dict(Y=t["gold"], R=t["key"], O="#ffa657", W="#fff7d6")
     hero_cols = HERO_COLOURS[theme]
-    defs = [f'<symbol id="hero{i}" viewBox="0 0 16 16" width="16" height="16">{sprite(f, hero_cols)}</symbol>'
-            for i, f in enumerate(HERO)]
-    defs.append(f'<symbol id="herodead" viewBox="0 0 16 16" width="16" height="16">{sprite(HERO_DEAD, hero_cols)}</symbol>')
+    ks = KNIGHT_SIZE
+    knight = lambda name, rows: (f'<symbol id="{name}" viewBox="0 0 16 16" width="{ks}" height="{ks}">'
+                                 f'{pixel_art(rows, hero_cols)}</symbol>')
+    defs = []
+    for d, frames in dict(down=KNIGHT_FRONT, up=KNIGHT_BACK, left=KNIGHT_LEFT, right=KNIGHT_RIGHT).items():
+        defs += [knight(f"k{d}{i}", f) for i, f in enumerate(frames)]
+    defs += [knight("kwin", KNIGHT_WIN), knight("herodead", KNIGHT_DEAD)]
+    kx, ky = -(ks - CELL) / 2, -(ks - CELL)  # centred on the cell, feet on its bottom edge
     defs += [f'<symbol id="jelly{i}" viewBox="0 0 16 16" width="16" height="16">'
              f'{sprite(f, dict(C="currentColor", T="currentColor", H="#ffffff", W="#ffffff", K="#0d1117"))}</symbol>'
              for i, f in enumerate(JELLY)]
@@ -560,7 +694,7 @@ def render(days, g: Game, t: dict, theme: str) -> str:
 
     # HUD: counts + an IQ meter that fills up at each death
     deaths = g.log["deaths"]
-    body.append(f'<use href="#hero0" x="{gx0:.0f}" y="{hud_y - 13}"/>')
+    body.append(f'<use href="#kdown0" x="{gx0 - 2:.0f}" y="{hud_y - 15}" width="18" height="18"/>')
     hud = (f"CRATES {g.total_crates} · BOMBS {len(g.log['bombs'])} · DEATHS {len(deaths)} · "
            f"JELLIES BOMBED {g.log['kills']}")
     body.append(mono(gx0 + 22, hud_y, hud, 10.5, t["text"], extra='font-weight="700"'))
@@ -618,8 +752,44 @@ def render(days, g: Game, t: dict, theme: str) -> str:
                     f'<g color="{e["colour"]}" class="bob" style="animation-delay:-{i * 0.23:.2f}s">'
                     f'<use class="fa" href="#jelly0"/><use class="fb" href="#jelly1"/></g></g></g>')
 
-    body.append(f'<g {moves("pm", g.log["player"])}><g {vis("pv", alive_spans(g.log["player"]))}>'
-                f'<use class="fa" href="#hero0"/><use class="fb" href="#hero1"/></g></g>')
+    # which way the knight faces and whether it is walking, step by step
+    ptrack = g.log["player"]
+    state, face = [], "down"
+    starts = {tr["start"] for tr in g.log["tries"]}
+    for i in range(len(ptrack)):
+        k, alive = ptrack[i]
+        nxt = ptrack[i + 1][0] if i + 1 < len(ptrack) else k
+        if i in starts:
+            face = "down"
+        if g.clear_t is not None and i >= g.clear_t:
+            state.append("win" if alive else None)
+            continue
+        step = (nxt[0] - k[0], nxt[1] - k[1])
+        walking = abs(step[0]) + abs(step[1]) == 1 and (i + 1) not in starts
+        if walking:
+            face = {(1, 0): "right", (-1, 0): "left", (0, 1): "down", (0, -1): "up"}[step]
+        state.append((face, walking) if alive else None)
+    pose_spans = {}
+    for i, st in enumerate(state):
+        if st is None:
+            continue
+        sp = pose_spans.setdefault(st, [])
+        if sp and sp[-1][1] == i:
+            sp[-1][1] = i + 1
+        else:
+            sp.append([i, i + 1])
+    poses = []
+    for j, (st, sp) in enumerate(pose_spans.items()):
+        sp = [(a, n + 1 if b >= len(state) else b) for a, b in sp]
+        if st == "win":
+            inner = f'<g class="cheer"><use href="#kwin" x="{kx}" y="{ky}"/></g>'
+        elif st[1]:
+            inner = (f'<use class="fa" href="#k{st[0]}0" x="{kx}" y="{ky}"/>'
+                     f'<use class="fb" href="#k{st[0]}1" x="{kx}" y="{ky}"/>')
+        else:
+            inner = f'<use href="#k{st[0]}0" x="{kx}" y="{ky}"/>'
+        poses.append(f'<g opacity="0" {vis(f"kp{j}", sp)}>{inner}</g>')
+    body.append(f'<g {moves("pm", g.log["player"])}>{"".join(poses)}</g>')
 
     # GAME OVER: the knight flashes and floats away, the board goes dark, the words type in,
     # then a curtain covers the board while every crate and jellyfish is put back for the next try.
@@ -633,7 +803,7 @@ def render(days, g: Game, t: dict, theme: str) -> str:
                        f"{pct(d)}%,{pct(d + 8)}%{{opacity:1;transform:translateY(0)}}"
                        f"{pct(d + 16)}%,100%{{opacity:0;transform:translateY(-14px)}}}}")
             body.append(f'<g opacity="0" style="animation:dh{i} {dur}s linear infinite"><g class="blink">'
-                        f'<use href="#herodead" x="{gx(k[0]):.0f}" y="{gy(k[1])}"/></g></g>')
+                        f'<use href="#herodead" x="{gx(k[0]) + kx:.0f}" y="{gy(k[1]) + ky:.0f}"/></g></g>')
             css.append(f"@keyframes sh{i}{{0%,{pct(d + 4)}%{{opacity:0}}{pct(d + 10)}%,{pct(end - 8)}%{{opacity:.78}}"
                        f"{pct(end - 4)}%,{pct(end + 1)}%{{opacity:1}}{pct(end + 4)}%,100%{{opacity:0}}}}")
             body.append(f'<rect x="{gx0 - 3:.0f}" y="{gy0 - 3}" width="{bw}" height="{bh}" fill="{t["panel"]}" '
@@ -679,6 +849,7 @@ def render(days, g: Game, t: dict, theme: str) -> str:
     style = (".fa{animation:fa .36s steps(1) infinite}.fb{animation:fb .36s steps(1) infinite}"
              "@keyframes fa{0%{opacity:1}50%{opacity:0}}@keyframes fb{0%{opacity:0}50%{opacity:1}}"
              ".bob{animation:bob .7s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(1px)}to{transform:translateY(-2px)}}"
+             ".cheer{animation:ch .3s ease-in-out infinite alternate}@keyframes ch{from{transform:translateY(0)}to{transform:translateY(-3px)}}"
              ".blink{animation:bl .16s steps(1) infinite}@keyframes bl{50%{opacity:.2}}"
              ".blink2{animation:b2 .6s steps(1) infinite}@keyframes b2{50%{opacity:.35}}"
              ".spark{animation:sp .2s steps(1) infinite}@keyframes sp{50%{fill:#ff7b72}}"
