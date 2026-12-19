@@ -1,16 +1,16 @@
 """bomber_{dark,light}.svg: the contribution grid as a pixel bomb-maze.
 
 Days with contributions are crates. Stone pillars stand on every other quiet
-cell, giving the knight corridors to run through. Jellyfish hunt the knight by the
+cell, giving the knight corridors to run through. Goblins hunt the knight by the
 shortest path. There are no checkpoints: when the knight dies it is GAME OVER,
 the whole stage resets (every crate comes back) and it starts again from the
 beginning, a little smarter each time (IQ 1 -> 5), until it clears the stage:
 
-  IQ 1  bombs crates, runs from bombs, only notices jellyfish right next to it
-  IQ 2  keeps 2 cells from jellyfish, and bombs a jellyfish that lines up with it
+  IQ 1  bombs crates, runs from bombs, only notices goblins right next to it
+  IQ 2  keeps 2 cells from goblins, and bombs a goblin that lines up with it
   IQ 3  keeps 3 cells away and avoids dead ends when it picks a hiding spot
-  IQ 4  keeps 3 cells away and only bombs where it can still escape jellyfish
-  IQ 5  keeps 4 cells away and goes after jellyfish that wander into range
+  IQ 4  keeps 3 cells away and only bombs where it can still escape goblins
+  IQ 5  keeps 4 cells away and goes after goblins that wander into range
 
 The whole game is simulated here, then drawn as one looping SVG (CSS keyframes).
 """
@@ -30,12 +30,12 @@ FUSE = 6             # steps before a bomb goes off
 FLAME = 3            # steps the blast stays on screen
 RANGE = 2            # blast reach in each direction
 ENEMIES = 4
-ENEMY_EVERY = 2      # jellyfish move every 2nd step, so a careful knight can outrun them
+ENEMY_EVERY = 2      # goblins move every 2nd step, so a careful knight can outrun them
 GAMEOVER = 36        # steps from a death to the full reset (the GAME OVER animation)
 READY = 10           # steps everything holds still at the start of each try
 SLIME_RESPAWN = 90
 VICTORY = 40         # steps "STAGE CLEAR" stays up before the loop restarts
-CALM_AFTER = 3       # from this try on, jellyfish slow down so the knight always wins in the end
+CALM_AFTER = 3       # from this try on, goblins slow down so the knight always wins in the end
 MAX_TICKS = 6000
 MAX_LOOP = 200.0     # seconds; very long games run a little faster to fit
 FEAR = {1: 1, 2: 2, 3: 3, 4: 3, 5: 4}
@@ -188,24 +188,43 @@ HERO_COLOURS = {
     "light": dict(P="#cf222e", Q="#a40e26", R="#cf222e", O="#1f2328", S="#424a53", G="#9a6700",
                   D="#d0d7de", E="#0969da", F="#57606a", B="#8c959f", H="#9a6700", X="#cf222e"),
 }
-JELLY = [  # floating jellyfish: two frames so the tentacles wiggle
-    ["..CCCC..",
-     ".CHCCCC.",
-     "CHCCCCCC",
-     "CWKCCWKC",
-     "CCCCCCCC",
-     ".T.TT.T.",
-     ".T.T..T.",
-     "T..T.T.."],
-    ["..CCCC..",
-     ".CHCCCC.",
-     "CHCCCCCC",
-     "CWKCCWKC",
-     "CCCCCCCC",
-     ".T.TT.T.",
-     "..T.T.T.",
-     ".T..T..T"],
+GOBLIN = [  # 16x16 like the knight: pointy ears, yellow eyes, a grin, a club; two stomping frames
+    ["................",
+     "................",
+     ".....GGGGGG.....",
+     "L..GGGGGGGGGG..L",
+     "LL.GGGGGGGGGG.LL",
+     ".LLGWKGGGGWKGLL.",
+     "...GGGGGGGGGG...",
+     "....GDTDTDTDG...",
+     ".....GGGGGG..N..",
+     "....CCCCCCCC.NN.",
+     "...GCCCCCCCCGNN.",
+     "...GCCCCCCCCGN..",
+     "....CCBBBBCC....",
+     "....CCCCCCCC....",
+     "....GG....GG....",
+     "...FFF....FFF..."],
+    ["................",
+     ".....GGGGGG.....",
+     "L..GGGGGGGGGG..L",
+     "LL.GGGGGGGGGG.LL",
+     ".LLGWKGGGGWKGLL.",
+     "...GGGGGGGGGG...",
+     "....GDTDTDTDG.N.",
+     ".....GGGGGG..NN.",
+     "....CCCCCCCC.NN.",
+     "...GCCCCCCCCGN..",
+     "...GCCCCCCCCG...",
+     "....CCCCCCCC....",
+     "....CCBBBBCC....",
+     "....CCCCCCCC....",
+     ".....GG..GG.....",
+     ".....FF..FF....."],
 ]
+GOBLIN_SIZE = 18
+GOBLIN_PARTS = dict(G="#56d364", L="#2ea043", W="#ffd33d", K="#0d1117", D="#0d1117", T="#ffffff",
+                    C="currentColor", B="#6e4b1f", N="#9e6a03", F="#6e4b1f")
 BOMB = [".....S..",
         "....U...",
         "..BBBB..",
@@ -249,7 +268,7 @@ CORE = ["..YYYY..",
 
 STONE = {"dark": dict(H="#484f58", M="#30363d", G="#21262d"),
          "light": dict(H="#f6f8fa", M="#d0d7de", G="#afb8c1")}
-JELLY_COLOURS = ["#a371f7", "#db61a2", "#3fb9c7", "#56d364"]
+GOBLIN_COLOURS = ["#a371f7", "#db61a2", "#3fb9c7", "#f0883e"]  # tunics
 
 
 def shade(hex_colour: str, f: float) -> str:
@@ -398,7 +417,7 @@ class Game:
                 self.snap()
                 if tr["died"] is not None or (self.crates == 0 and not self.bombs):
                     break
-            if tr["died"] is None:  # stage clear (or out of time): jellyfishs keep wandering under the banner
+            if tr["died"] is None:  # stage clear (or out of time): goblins keep wandering under the banner
                 if self.crates == 0:
                     self.clear_t = len(log["player"]) - 1
                     for _ in range(VICTORY):
@@ -423,7 +442,7 @@ class Game:
         return self
 
     def reset(self, try_no):
-        """Back to the very start of the stage: every crate, jellyfish and the knight."""
+        """Back to the very start of the stage: every crate, goblins and the knight."""
         self.grid = [col[:] for col in self.initial]
         self.crates = self.total_crates
         self.player = dict(k=self.start, alive=True)
@@ -433,7 +452,7 @@ class Game:
         for i in range(ENEMIES):
             seg = [k for k in self.spawn if int((k[0] - lo) * ENEMIES / (self.cols - lo + 1)) == i] or self.spawn
             self.enemies.append(dict(k=self.rand.choice(seg), alive=True, back=0, dir=self.rand.randrange(4),
-                                     colour=JELLY_COLOURS[i % len(JELLY_COLOURS)]))
+                                     colour=GOBLIN_COLOURS[i % len(GOBLIN_COLOURS)]))
 
     def snap(self):
         self.log["player"].append((self.player["k"], self.player["alive"]))
@@ -454,7 +473,7 @@ class Game:
         return d
 
     def escape_ok(self, spot, cells, bset, edist, fear):
-        """Is there a cell outside the blast, reachable before the fuse, that jellyfishs can't reach?"""
+        """Is there a cell outside the blast, reachable before the fuse, that goblins can't reach?"""
         blocked = bset | {spot}
         d, _, order = self.bfs([spot], lambda n: self.walkable(n, blocked) and n not in self.flames, depth=FUSE - 1)
         safe = [n for n in order if n not in cells and edist.get(n, 99) > (fear if self.iq >= 4 else 0)]
@@ -479,7 +498,7 @@ class Game:
         threatened = lambda k: edist.get(k, 99) <= fear
         here = p["k"]
 
-        # smarter knights fight back: bomb a jellyfish that lines up with us, if we can get away
+        # smarter knights fight back: bomb a goblin that lines up with us, if we can get away
         if self.iq >= 2 and here not in bset and len(self.bombs) < 2:
             cells = self.blast(here, RANGE, bset)
             in_line = any(k in enemy_cells for k in cells)
@@ -673,9 +692,9 @@ def render(days, g: Game, t: dict, theme: str) -> str:
         defs += [knight(f"k{d}{i}", f) for i, f in enumerate(frames)]
     defs += [knight("kwin", KNIGHT_WIN), knight("herodead", KNIGHT_DEAD)]
     kx, ky = -(ks - CELL) / 2, -(ks - CELL)  # centred on the cell, feet on its bottom edge
-    defs += [f'<symbol id="jelly{i}" viewBox="0 0 16 16" width="16" height="16">'
-             f'{sprite(f, dict(C="currentColor", T="currentColor", H="#ffffff", W="#ffffff", K="#0d1117"))}</symbol>'
-             for i, f in enumerate(JELLY)]
+    gs = GOBLIN_SIZE
+    defs += [f'<symbol id="goblin{i}" viewBox="0 0 16 16" width="{gs}" height="{gs}">{pixel_art(f, GOBLIN_PARTS)}</symbol>'
+             for i, f in enumerate(GOBLIN)]
     defs.append(f'<symbol id="bomb" viewBox="0 0 16 16" width="16" height="16">'
                 f'{sprite(BOMB, dict(B="#2d333b", H="#8b949e", U="#d29922"))}'
                 f'<rect class="spark" x="10" y="0" width="2" height="2" fill="#ffd33d"/></symbol>')
@@ -696,7 +715,7 @@ def render(days, g: Game, t: dict, theme: str) -> str:
     deaths = g.log["deaths"]
     body.append(f'<use href="#kdown0" x="{gx0 - 2:.0f}" y="{hud_y - 15}" width="18" height="18"/>')
     hud = (f"CRATES {g.total_crates} · BOMBS {len(g.log['bombs'])} · DEATHS {len(deaths)} · "
-           f"JELLIES BOMBED {g.log['kills']}")
+           f"GOBLINS BOMBED {g.log['kills']}")
     body.append(mono(gx0 + 22, hud_y, hud, 10.5, t["text"], extra='font-weight="700"'))
     mx = gx0 + grid_w - 5 * 10
     for i, tr in enumerate(g.log["tries"]):
@@ -749,8 +768,8 @@ def render(days, g: Game, t: dict, theme: str) -> str:
     for i, e in enumerate(g.enemies):
         track = g.log["enemies"][i]
         body.append(f'<g {moves(f"em{i}", track, ENEMY_EVERY)}><g {vis(f"ev{i}", alive_spans(track))}>'
-                    f'<g color="{e["colour"]}" class="bob" style="animation-delay:-{i * 0.23:.2f}s">'
-                    f'<use class="fa" href="#jelly0"/><use class="fb" href="#jelly1"/></g></g></g>')
+                    f'<g color="{e["colour"]}"><use class="fa" href="#goblin0" x="{-(gs - CELL) / 2}" y="{-(gs - CELL)}"/>'
+                    f'<use class="fb" href="#goblin1" x="{-(gs - CELL) / 2}" y="{-(gs - CELL)}"/></g></g></g>')
 
     # which way the knight faces and whether it is walking, step by step
     ptrack = g.log["player"]
@@ -792,7 +811,7 @@ def render(days, g: Game, t: dict, theme: str) -> str:
     body.append(f'<g {moves("pm", g.log["player"])}>{"".join(poses)}</g>')
 
     # GAME OVER: the knight flashes and floats away, the board goes dark, the words type in,
-    # then a curtain covers the board while every crate and jellyfish is put back for the next try.
+    # then a curtain covers the board while every crate and goblins is put back for the next try.
     cx, cy = gx0 + grid_w / 2, gy0 + g.rows * CELL / 2
     bw, bh = grid_w + 6, g.rows * CELL + 6
     for i, tr in enumerate(g.log["tries"]):
@@ -843,19 +862,18 @@ def render(days, g: Game, t: dict, theme: str) -> str:
         if d.day <= 7 and d.month not in seen and c < g.cols - 2:
             seen.add(d.month)
             body.append(mono(gx(c), gy0 + g.rows * CELL + 18, d.strftime("%b"), 10, t["dim"]))
-    body.append(mono(gx0, H - 14, "crate = a day you shipped · jellyfish hunt the knight · no checkpoints: "
+    body.append(mono(gx0, H - 14, "crate = a day you shipped · goblins hunt the knight · no checkpoints: "
                      "every death is GAME OVER and a full restart, one IQ smarter", 9.5, t["dim"]))
 
     style = (".fa{animation:fa .36s steps(1) infinite}.fb{animation:fb .36s steps(1) infinite}"
              "@keyframes fa{0%{opacity:1}50%{opacity:0}}@keyframes fb{0%{opacity:0}50%{opacity:1}}"
-             ".bob{animation:bob .7s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(1px)}to{transform:translateY(-2px)}}"
              ".cheer{animation:ch .3s ease-in-out infinite alternate}@keyframes ch{from{transform:translateY(0)}to{transform:translateY(-3px)}}"
              ".blink{animation:bl .16s steps(1) infinite}@keyframes bl{50%{opacity:.2}}"
              ".blink2{animation:b2 .6s steps(1) infinite}@keyframes b2{50%{opacity:.35}}"
              ".spark{animation:sp .2s steps(1) infinite}@keyframes sp{50%{fill:#ff7b72}}"
              + "".join(css))
     return (svg_open(W, H, f"Bomber contribution grid for {USER}: a pixel knight bombs the crates on every day "
-                           "with contributions while jellyfish hunt it", t)
+                           "with contributions while goblins hunt it", t)
             + f'<style>{style}</style><defs>{"".join(defs)}</defs>'
             + f'<g shape-rendering="crispEdges">{"".join(body)}</g></svg>')
 
@@ -874,7 +892,7 @@ def main() -> None:
         (ROOT / f"bomber_{theme}.svg").write_text(render(days, g, t, theme), encoding="utf-8")
     secs = g.ticks * min(TICK, MAX_LOOP / g.ticks)
     print(f"wrote bomber_dark.svg / bomber_light.svg: {g.ticks} steps ({secs:.0f}s), crates {g.total_crates}, "
-          f"bombs {len(g.log['bombs'])}, tries {len(g.log['tries'])}, deaths {len(g.log['deaths'])} (IQ {g.iq}), jellies bombed {g.log['kills']}, "
+          f"bombs {len(g.log['bombs'])}, tries {len(g.log['tries'])}, deaths {len(g.log['deaths'])} (IQ {g.iq}), goblins bombed {g.log['kills']}, "
           f"cleared={g.clear_t is not None}")
 
 
